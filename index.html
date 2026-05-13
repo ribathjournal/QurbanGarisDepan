@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darah yang Menyatukan — Narasi Qurban untuk Umat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hitam:       #080604;
+    --merah-darah: #7a1a0a;
+    --merah-mid:   #a32a12;
+    --merah-bara:  #c8401a;
+    --emas:        #b8924a;
+    --emas-cerah:  #d4a85c;
+    --emas-pucat:  #e8d09a;
+    --krem:        #f5f0e6;
+    --krem-tua:    #ece4cc;
+    --coklat-tua:  #2a160a;
+    --coklat:      #5a3018;
+    --coklat-mid:  #8a5530;
+    --teks:        #180c04;
+    --teks-lunak:  #3a200c;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--krem);
+    color: var(--teks);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.95;
+    overflow-x: hidden;
+  }
+
+  /* Tekstur kertas tua */
+  body::after {
+    content:'';
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:999;
+  }
+
+  /* ════════════ SAMPUL DRAMATIS ════════════ */
+  .sampul {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(122,26,10,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 25%, rgba(184,146,74,0.08) 0%, transparent 50%),
+      linear-gradient(175deg, #120805 0%, #0a0503 50%, #1a0c06 100%);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:5rem 2rem; position:relative; overflow:hidden;
+  }
+
+  /* bingkai ganda */
+  .sampul::before {
+    content:''; position:absolute; inset:26px;
+    border:1px solid rgba(184,146,74,0.2); pointer-events:none;
+  }
+  .sampul-inner-border {
+    position:absolute; inset:34px;
+    border:1px solid rgba(184,146,74,0.09); pointer-events:none;
+  }
+
+  /* ornamen sudut */
+  .ornamen-sudut {
+    position:absolute; width:60px; height:60px;
+    opacity:0.35;
+  }
+  .ornamen-sudut::before, .ornamen-sudut::after {
+    content:''; position:absolute; background:var(--emas);
+  }
+  .ornamen-sudut::before { width:100%; height:1px; top:0; left:0; }
+  .ornamen-sudut::after  { width:1px; height:100%; top:0; left:0; }
+  .ornamen-sudut.kanan-atas  { top:26px; right:26px; transform:rotate(90deg); }
+  .ornamen-sudut.kanan-bawah { bottom:26px; right:26px; transform:rotate(180deg); }
+  .ornamen-sudut.kiri-bawah  { bottom:26px; left:26px; transform:rotate(270deg); }
+  .ornamen-sudut.kiri-atas   { top:26px; left:26px; }
+
+  .label-sampul {
+    font-family:'Cinzel',serif; font-size:0.65rem;
+    letter-spacing:0.42em; text-transform:uppercase;
+    color:var(--emas); opacity:0.75; margin-bottom:3rem;
+    animation: naik 1.4s ease both 0.2s;
+  }
+
+  .arab-sampul {
+    font-family:'Amiri',serif;
+    font-size:clamp(2rem,5.5vw,4rem);
+    color:var(--emas-pucat); text-align:center; line-height:2;
+    margin-bottom:2rem;
+    animation: naik 1.4s ease both 0.5s;
+  }
+
+  .judul-sampul {
+    font-family:'Cinzel Decorative',serif; font-weight:700;
+    font-size:clamp(2rem,6.5vw,5.5rem);
+    color:var(--krem); text-align:center;
+    line-height:1.08; letter-spacing:0.015em;
+    margin-bottom:0.9rem;
+    animation: naik 1.4s ease both 0.8s;
+    text-shadow: 0 2px 40px rgba(184,146,74,0.15);
+  }
+
+  .judul-sampul span { color:var(--emas-cerah); }
+
+  .sub-sampul {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:clamp(1rem,2.3vw,1.35rem);
+    color:rgba(232,208,154,0.65); text-align:center;
+    max-width:600px; margin-bottom:3.5rem; line-height:1.7;
+    animation: naik 1.4s ease both 1s;
+  }
+
+  .garis-merah-emas {
+    display:flex; align-items:center; gap:0; margin:0 auto;
+    animation: naik 1.4s ease both 1.1s;
+  }
+  .garis-merah-emas::before {
+    content:''; display:block; width:60px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--merah-bara));
+  }
+  .garis-merah-emas::after {
+    content:''; display:block; width:60px; height:1px;
+    background:linear-gradient(90deg, var(--merah-bara), transparent);
+  }
+  .bintang-tengah {
+    color:var(--emas); font-size:0.7rem; padding:0 0.8rem; opacity:0.8;
+  }
+
+  /* ════════════ KONTEN ════════════ */
+  .konten { max-width:820px; margin:0 auto; padding:0 2.2rem; }
+
+  /* Pembuka surat */
+  .pembuka-surat {
+    padding:6rem 0 4.5rem; text-align:center;
+    border-bottom:1px solid rgba(90,48,24,0.12);
+    position:relative; margin-bottom:0;
+  }
+  .pembuka-surat::after {
+    content:'✦';
+    position:absolute; bottom:-0.65rem; left:50%; transform:translateX(-50%);
+    background:var(--krem); padding:0 1rem; color:var(--emas); font-size:0.85rem;
+  }
+
+  .arab-tengah {
+    font-family:'Amiri',serif;
+    font-size:clamp(1.5rem,3.8vw,2.5rem);
+    color:var(--coklat-tua); line-height:2.1; margin-bottom:1.2rem;
+  }
+  .terjemah { font-style:italic; font-size:1.05rem; color:var(--coklat-mid); margin-bottom:0.3rem; }
+  .sumber-ayat { font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.2em; color:var(--emas); text-transform:uppercase; }
+
+  /* Paragraf utama */
+  .bab { padding:5rem 0; border-bottom:1px solid rgba(90,48,24,0.08); }
+  .bab:last-of-type { border-bottom:none; }
+
+  .label-bab {
+    font-family:'Cinzel',serif; font-size:0.62rem;
+    letter-spacing:0.32em; text-transform:uppercase;
+    color:var(--merah-bara); display:block; margin-bottom:0.6rem;
+  }
+
+  h2 {
+    font-family:'Cinzel',serif;
+    font-size:clamp(1.4rem,3.5vw,2.3rem);
+    font-weight:700; color:var(--coklat-tua);
+    line-height:1.25; margin-bottom:2.8rem;
+  }
+  h2 em { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; color:var(--coklat); }
+
+  p {
+    font-size:clamp(1rem,2vw,1.12rem);
+    line-height:1.95; margin-bottom:1.55rem; color:var(--teks);
+  }
+
+  /* Drop cap merah */
+  .drop-cap::first-letter {
+    font-family:'Cinzel Decorative',serif; font-size:5.2rem; font-weight:700;
+    float:left; line-height:0.72; margin-right:0.12em; margin-top:0.1em;
+    color:var(--merah-darah);
+  }
+
+  /* Kotak ayat / hadits */
+  .kotak-wahyu {
+    margin:3rem 0; padding:2.2rem 2.8rem;
+    border-left:4px solid var(--merah-bara);
+    background:linear-gradient(135deg, rgba(122,26,10,0.04) 0%, rgba(184,146,74,0.03) 100%);
+    border:1px solid rgba(184,146,74,0.2);
+    border-left:4px solid var(--merah-bara);
+    position:relative;
+  }
+  .kotak-wahyu::before {
+    content:attr(data-label);
+    position:absolute; top:-0.65rem; left:1.8rem;
+    background:var(--krem); padding:0 0.75rem;
+    font-family:'Cinzel',serif; font-size:0.62rem;
+    letter-spacing:0.2em; text-transform:uppercase; color:var(--merah-bara);
+  }
+  .arab-wahyu {
+    font-family:'Amiri',serif;
+    font-size:clamp(1.4rem,3.2vw,2rem);
+    color:var(--coklat-tua); text-align:right; direction:rtl;
+    line-height:2.2; margin-bottom:1.3rem;
+  }
+  .terjemah-wahyu {
+    font-style:italic; font-size:1.05rem; color:var(--coklat);
+    border-top:1px solid rgba(184,146,74,0.18); padding-top:1.1rem;
+    line-height:1.8; margin-bottom:0.4rem;
+  }
+  .sumber-wahyu { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:0.2em; color:var(--emas); text-transform:uppercase; }
+
+  /* Kotak kondisi umat */
+  .kotak-realita {
+    margin:2.8rem 0; padding:2rem 2.4rem;
+    background:rgba(18,8,5,0.03);
+    border:1px solid rgba(90,48,24,0.15);
+    position:relative;
+  }
+  .kotak-realita::before {
+    content:attr(data-negeri);
+    position:absolute; top:-0.65rem; left:1.5rem;
+    background:var(--krem); padding:0 0.75rem;
+    font-family:'Cinzel',serif; font-size:0.62rem;
+    letter-spacing:0.2em; text-transform:uppercase; color:var(--coklat-mid);
+  }
+  .kotak-realita p { color:var(--coklat-tua); font-size:1rem; }
+
+  /* Kutipan inspiratif */
+  .kutipan {
+    margin:3rem 0; padding:2rem 2.8rem;
+    border-left:3px solid var(--emas);
+    background:rgba(184,146,74,0.05); position:relative;
+  }
+  .kutipan::before {
+    content:'\201C'; font-family:'Cormorant Garamond',serif; font-size:5.5rem;
+    color:var(--emas); opacity:0.18; position:absolute; top:-0.8rem; left:0.9rem; line-height:1;
+  }
+  .kutipan p { font-style:italic; font-size:1.1rem; color:var(--coklat); margin-bottom:0.5rem; }
+  .kutipan cite { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--coklat-mid); font-style:normal; }
+
+  /* Daftar hikmah */
+  .daftar-hikmah { list-style:none; margin:2rem 0 2.5rem; padding:0; }
+  .daftar-hikmah li {
+    padding:1.2rem 1.4rem 1.2rem 3.6rem;
+    margin-bottom:0.75rem;
+    border:1px solid rgba(184,146,74,0.18);
+    background:rgba(184,146,74,0.04);
+    position:relative; font-size:1.02rem; line-height:1.8; color:var(--coklat-tua);
+  }
+  .daftar-hikmah li::before {
+    content:attr(data-sym);
+    position:absolute; left:1rem; top:1.1rem;
+    color:var(--merah-bara); font-size:1.1rem;
+    font-family:'Cinzel',serif; font-weight:700;
+  }
+  .daftar-hikmah li strong {
+    display:block; margin-bottom:0.3rem;
+    font-family:'Cinzel',serif; font-size:0.88rem; letter-spacing:0.04em; color:var(--coklat-tua);
+  }
+
+  /* Pemisah merah-emas */
+  .pemisah {
+    display:flex; align-items:center; gap:0.8rem;
+    margin:4.5rem 0 0;
+  }
+  .pemisah::before, .pemisah::after {
+    content:''; flex:1; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(122,26,10,0.25), transparent);
+  }
+  .pemisah span { font-size:0.7rem; letter-spacing:0.5rem; color:var(--merah-bara); opacity:0.55; }
+
+  /* Teks aksen */
+  .aksen-merah { color:var(--merah-darah); font-style:italic; }
+  .aksen-emas  { color:var(--emas); font-style:italic; }
+  .tebal-merah { font-weight:600; color:var(--merah-darah); }
+
+  /* Negara-negara dalam grid */
+  .grid-negeri {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1rem; margin:2.5rem 0;
+  }
+  .kartu-negeri {
+    padding:1.5rem; border:1px solid rgba(90,48,24,0.15);
+    background:rgba(18,8,5,0.025); position:relative; overflow:hidden;
+  }
+  .kartu-negeri::before {
+    content:''; position:absolute; top:0; left:0; width:3px; height:100%;
+    background:var(--merah-bara);
+  }
+  .kartu-negeri h4 {
+    font-family:'Cinzel',serif; font-size:0.78rem; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--merah-bara); margin-bottom:0.6rem;
+  }
+  .kartu-negeri p { font-size:0.92rem; line-height:1.7; color:var(--coklat-tua); margin-bottom:0; }
+
+  /* Penutup hitam */
+  .penutup {
+    background:linear-gradient(160deg, #120805 0%, #080604 60%, #1a0c06 100%);
+    padding:7rem 3rem; text-align:center; position:relative; margin-top:2rem;
+  }
+  .penutup::before {
+    content:''; position:absolute; inset:28px;
+    border:1px solid rgba(184,146,74,0.15); pointer-events:none;
+  }
+  .penutup h2 {
+    font-family:'Cinzel Decorative',serif; font-weight:700;
+    color:var(--krem); font-size:clamp(1.2rem,3vw,2rem);
+    line-height:1.3; margin-bottom:2.5rem;
+  }
+  .penutup .arab-tengah { color:var(--emas-pucat); }
+  .penutup .terjemah { color:rgba(232,208,154,0.68); max-width:520px; margin:0 auto 0.5rem; }
+  .penutup .sumber-ayat { color:var(--emas); opacity:0.65; margin-bottom:3rem; }
+  .catatan-penutup {
+    font-style:italic; color:rgba(237,229,208,0.45);
+    font-size:0.92rem; max-width:500px; margin:2.5rem auto 0;
+    padding-top:2.5rem; border-top:1px solid rgba(184,146,74,0.12); line-height:1.85;
+  }
+
+  /* Animasi */
+  @keyframes naik { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity 0.8s ease,transform 0.8s ease; }
+  .reveal.terlihat { opacity:1; transform:translateY(0); }
+
+  @media(max-width:640px){
+    .konten{padding:0 1.3rem}
+    .penutup{padding:4rem 1.5rem}
+    .kotak-wahyu,.kutipan,.kotak-realita{padding:1.5rem}
+    h2{font-size:1.3rem}
+    .drop-cap::first-letter{font-size:4rem}
+    .grid-negeri{grid-template-columns:1fr}
+    .arab-wahyu{font-size:1.3rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ SAMPUL ════ -->
+<section class="sampul">
+  <div class="sampul-inner-border"></div>
+  <div class="ornamen-sudut kiri-atas"></div>
+  <div class="ornamen-sudut kanan-atas"></div>
+  <div class="ornamen-sudut kiri-bawah"></div>
+  <div class="ornamen-sudut kanan-bawah"></div>
+
+  <p class="label-sampul">Narasi Qurban · Ukhuwah Islamiyah · Baitul Maqdis</p>
+
+  <div class="arab-sampul">إِنَّ اللَّهَ يُحِبُّ الَّذِينَ يُقَاتِلُونَ فِي سَبِيلِهِ صَفًّا</div>
+
+  <h1 class="judul-sampul">Darah yang<br><span>Menyatukan</span></h1>
+
+  <p class="sub-sampul">Mengapa mengirimkan qurban kepada saudara kita di Palestina, Suriah, Yaman, Uyghur, Rohingya, dan Sudan bukan sekadar amal kemanusiaan — melainkan salah satu bata fondasi menuju pembebasan Baitul Maqdis</p>
+
+  <div class="garis-merah-emas">
+    <div class="bintang-tengah">✦ ✦ ✦</div>
+  </div>
+</section>
+
+
+<!-- ════ ISI ════ -->
+<div class="konten">
+
+  <!-- MUQADDIMAH -->
+  <div class="pembuka-surat reveal">
+    <div class="arab-tengah">وَلِكُلِّ أُمَّةٍ جَعَلْنَا مَنسَكًا لِّيَذْكُرُوا اسْمَ اللَّهِ عَلَىٰ مَا رَزَقَهُم مِّن بَهِيمَةِ الْأَنْعَامِ</div>
+    <p class="terjemah">"Dan bagi tiap-tiap umat telah Kami syariatkan penyembelihan (qurban), supaya mereka menyebut nama Allah terhadap binatang ternak yang telah direzekikan Allah kepada mereka."</p>
+    <p class="sumber-ayat">QS. Al-Hajj : 34</p>
+  </div>
+
+
+  <!-- BAB 1 — IBRAHIM DAN PISAU -->
+  <div class="pemisah reveal"><span>✦ ✦ ✦</span></div>
+
+  <section class="bab reveal">
+    <span class="label-bab">Pembuka</span>
+    <h2>Ibrahim Mengangkat Pisau,<br><em>dan Seluruh Sejarah Menahan Napas</em></h2>
+
+    <p class="drop-cap">Bayangkanlah momen itu. Seorang ayah di atas bukit. Anaknya berbaring dengan dahi menyentuh tanah. Pisau terangkat. Dan di antara ayunan pisau dengan kulit anaknya, Allah meletakkan seluruh makna ibadah qurban: bahwa yang dituntut bukan darah hewan, bukan daging yang terbagi-bagi, melainkan <span class="aksen-merah">derajat penyerahan diri yang bersedia melepaskan apa yang paling dicintai demi Zat yang paling layak untuk dicintai.</span></p>
+
+    <p>Empat ribu tahun setelah Ibrahim menurunkan pisaunya dan seekor domba turun dari langit menggantikan Ismail — kita masih mengulang gerakan itu setiap Idul Adha. Tangan kita menggenggam pisau. Bibir kita mengucapkan nama Allah. Dan seekor hewan jatuh tersungkur dengan darahnya mengalir ke bumi.</p>
+
+    <p>Tapi pertanyaan yang sering tidak kita ajukan pada diri kita sendiri adalah: <span class="aksen-emas">apakah makna penyerahan Ibrahim sudah benar-benar kita hirup, atau kita hanya mengulang ritualnya tanpa menelan ruhnya?</span> Karena Ibrahim tidak sekadar menyembelih hewan. Ibrahim sedang menyembelih kelekatan. Menyembelih rasa memiliki yang berlebih. Menyembelih ego yang selalu menghitung untung rugi sebelum taat.</p>
+
+    <p>Dan ada satu rahasia kecil yang tersimpan dalam kata qurban itu sendiri — yang sering kita ucapkan tanpa kita resapi. <span class="aksen-merah">Qurban berasal dari akar kata <em>qurb</em>, yang berarti kedekatan.</span> Ibadah ini secara harfiah adalah ibadah mendekat. Mendekat kepada Allah melalui pengorbanan. Tapi kedekatan itu tidak selesai di sana. Karena mengirimkan qurban kepada saudara yang jauh secara geografis — yang dipisahkan oleh benua dan samudra — adalah cara mendekatkan dua hati yang tidak pernah benar-benar jauh dalam ikatan iman. Pisau yang terangkat di Nusantara, darah yang jatuh di bumi Gaza: keduanya adalah satu sujud kepada Tuhan yang sama, dalam satu ibadah yang Allah syariatkan untuk seluruh ummat tanpa pengecualian.</p>
+
+    <p>Dan di sinilah qurban yang kita kirimkan kepada saudara-saudara kita yang lapar dan terluka di seberang samudra — di Gaza yang retak, di Suriah yang abu, di Yaman yang kering, di kamp-kamp Rohingya yang berdebu, di kamp interniran Uyghur yang menyedot nama Allah dari bibir jutaan jiwa, di bumi Sudan yang penuh duka — menjadi sesuatu yang lebih besar dari sekadar transfer daging. Ia adalah kelanjutan dari gerakan Ibrahim. Ia adalah pengulangan penyerahan itu dalam bahasa zaman kita.</p>
+
+    <div class="kotak-wahyu" data-label="Hadits Riwayat Tirmidzi, Ibnu Majah & Al-Hakim">
+      <div class="arab-wahyu">مَا عَمِلَ ابْنُ آدَمَ يَوْمَ النَّحْرِ عَمَلًا أَحَبَّ إِلَى اللَّهِ مِنْ هِرَاقَةِ الدَّمِ، وَإِنَّهُ لَيَأْتِي يَوْمَ الْقِيَامَةِ بِقُرُونِهَا وَأَشْعَارِهَا وَأَظْلافِهَا، وَإِنَّ الدَّمَ لَيَقَعُ مِنَ اللَّهِ بِمَكَانٍ قَبْلَ أَنْ يَقَعَ بِالْأَرْضِ، فَطِيبُوا بِهَا نَفْسًا</div>
+      <p class="terjemah-wahyu">"Tiada suatu amalan yang dilakukan oleh manusia pada Hari Raya Qurban yang lebih dicintai Allah selain daripada menyembelih hewan qurban. Sesungguhnya hewan qurban itu pada hari kiamat kelak akan datang berserta tanduk-tanduknya, bulu-bulunya, dan kuku-kukunya. Dan sesungguhnya sebelum darah qurban itu menyentuh tanah, ia (pahalanya) telah diterima di sisi Allah. Maka beruntunglah kamu semua dengan (pahala) qurban itu."</p>
+      <p class="sumber-wahyu">HR. At-Tirmidzi, Ibnu Majah, dan Al-Hakim</p>
+    </div>
+
+    <p>Perhatikan satu frasa yang sering kita lewatkan dalam hadits itu: <span class="aksen-merah">"sebelum darah qurban itu menyentuh tanah, ia telah diterima di sisi Allah."</span> Sebelum menyentuh tanah. Artinya, penerimaan itu lebih cepat dari jatuhnya darah. Lebih cepat dari hitungan detik. Allah menerima qurban kita bahkan sebelum ia selesai jatuh ke bumi. Maka bayangkanlah: setiap qurban yang kita kirimkan ke tanah-tanah yang terluka itu — berapa kali penerimaan Allah mendahului jatuhnya darah hewan di sana, di bumi yang sudah terlalu banyak menyerap darah manusia?</p>
+  </section>
+
+
+  <!-- BAB 2 — KONDISI SAUDARA KITA -->
+  <div class="pemisah reveal"><span>✦ ✦ ✦</span></div>
+
+  <section class="bab reveal">
+    <span class="label-bab">Realita yang Tak Boleh Kita Palingkan Wajah Darinya</span>
+    <h2>Enam Luka yang Bernanah<br><em>di Tubuh Satu Ummat</em></h2>
+
+    <p class="drop-cap">Ada sebuah hadits yang begitu sering dikutip sehingga kita kadang lupa bahwa ia bukan sekadar metafora indah untuk ceramah Jumat. Rasulullah ﷺ bersabda: <span class="aksen-emas">"Perumpamaan orang-orang yang beriman dalam hal saling mencintai, mengasihi, dan menyayangi di antara mereka adalah ibarat satu tubuh. Apabila ada salah satu anggota tubuh yang sakit, maka seluruh tubuhnya ikut terjaga dan turut merasakan sakitnya."</span> (HR. Muslim)</p>
+
+    <p>Jika kita sungguh-sungguh percaya pada hadits itu — bukan sekadar menghafalnya, bukan sekadar menjadikannya kaligrafi di dinding rumah — maka seharusnya kita tidak bisa tidur nyenyak. Karena tubuh yang satu itu sedang sakit di enam titik sekaligus, dengan luka yang berbeda-beda tapi sama-sama dalam dan sama-sama berdarah.</p>
+
+    <div class="grid-negeri">
+      <div class="kartu-negeri reveal">
+        <h4>Palestina — Gaza</h4>
+        <p>Seluruh 2,1 juta jiwa penduduk Gaza terancam kelaparan parah. Hampir setengah juta orang berada di titik kelaparan paling kritis. Puluhan anak meninggal bukan karena bom, melainkan karena tidak ada yang bisa dimakan. Rumah sakit runtuh. Air bersih diputus. Dan mereka tetap shalat di antara reruntuhan, tetap menghafal Al-Qur'an dalam gelap.</p>
+      </div>
+      <div class="kartu-negeri reveal">
+        <h4>Suriah — Negeri Para Nabi</h4>
+        <p>Lebih dari satu dekade perang telah mengubah negeri Syam yang Allah berkahi sekelilingnya menjadi lanskap puing dan pengungsian. Jutaan jiwa masih hidup di kamp-kamp, di bawah terpal, di antara ingatan tentang rumah yang sudah tidak ada.</p>
+      </div>
+      <div class="kartu-negeri reveal">
+        <h4>Yaman — Bumi yang Dijanjikan</h4>
+        <p>Yaman adalah negeri yang disebutkan dalam hadits tentang iman yang bersumber dari sana. Hari ini ia masuk dalam enam negara paling kritis kelaparan di dunia. Jutaan anak mengalami stunting parah. Perang yang tidak mereka pilih telah mencuri masa depan generasi demi generasi.</p>
+      </div>
+      <div class="kartu-negeri reveal">
+        <h4>Uyghur — Suara yang Dibungkam</h4>
+        <p>Lebih dari sejuta Muslim Uyghur ditahan di kamp-kamp interniran yang menyedot nama Allah dari bibir jutaan jiwa — di dalamnya azan dilarang, Al-Qur'an disita, dan identitas Muslim dihapus secara sistematis dari satu generasi ke generasi berikutnya.</p>
+      </div>
+      <div class="kartu-negeri reveal">
+        <h4>Rohingya — Manusia Tanpa Tanah</h4>
+        <p>PBB menyebut Rohingya salah satu minoritas paling teraniaya di muka bumi. Diusir dari negeri leluhur, mengapung di Teluk Benggala, kini berdesakan di kamp-kamp yang semakin sempit dan semakin kekurangan pangan — tanpa kepastian tentang hari esok.</p>
+      </div>
+      <div class="kartu-negeri reveal">
+        <h4>Sudan — Kelaparan yang Terlupakan</h4>
+        <p>Sudan berada di puncak Daftar Pantauan Darurat IRC untuk tahun kedua berturut-turut. Perang saudara yang brutal menjadikannya krisis kemanusiaan terbesar di dunia yang paling sedikit mendapat perhatian — seolah ada kesepakatan diam untuk tidak melihatnya.</p>
+      </div>
+    </div>
+
+    <div class="kutipan">
+      <p>FAO dan WFP mencatat dalam laporan "Hotspots of Hunger": enam negara berada di ambang bencana kelaparan sekarang ini — dan hampir semuanya adalah negeri-negeri Muslim. Bukan karena tanahnya tidak subur. Bukan karena langit tidak menurunkan hujan. Melainkan karena ada tangan-tangan yang merampas, ada senjata yang memblokade, ada kepentingan-kepentingan yang lebih besar dari nyawa manusia biasa.</p>
+      <cite>— FAO-WFP, Laporan "Hotspots of Hunger" 2024-2025</cite>
+    </div>
+
+    <p>Dan di antara kelaparan itu, ada satu hari raya yang datang setiap tahun. Idul Adha. Hari di mana jutaan Muslim yang berkecukupan menyembelih hewan qurban. Hari di mana aroma daging menguar di kampung-kampung yang kenyang. Hari di mana anak-anak bermain dengan pakaian baru dan tangan-tangan memotong nasi kebuli bersama. Sementara di Gaza, di kamp Rohingya, di tenda-tenda Yaman — daging adalah sesuatu yang sudah lama tidak mereka rasa.</p>
+
+    <p>Apakah kita akan membiarkan dua realita itu berdiri berseberangan, tanpa jembatan di antara keduanya? Ataukah qurban kita akan menjadi jembatan itu?</p>
+  </section>
+
+
+  <!-- BAB 3 — MAKNA QURBAN YANG LEBIH DALAM -->
+  <div class="pemisah reveal"><span>✦ ✦ ✦</span></div>
+
+  <section class="bab reveal">
+    <span class="label-bab">Pelajaran Ketiga</span>
+    <h2>Qurban Bukan Ritual Tahunan.<br><em>Ia adalah Deklarasi Persatuan.</em></h2>
+
+    <p class="drop-cap">Allah tidak menetapkan qurban sebagai ibadah individual yang selesai begitu pisau diangkat dan daging dibagikan kepada tetangga-tetangga terdekat. Allah menyebut qurban dalam konteks yang jauh lebih luas: <span class="aksen-merah">"Dan bagi tiap-tiap umat telah Kami syariatkan penyembelihan."</span> Bukan untuk satu keluarga. Bukan untuk satu kampung. Melainkan untuk seluruh ummat — dan ummat ini, sebagaimana kita hafal dari hadits Nabi ﷺ, adalah satu tubuh.</p>
+
+    <p>Para ulama mencatat bahwa daging qurban dibagi dalam tiga bagian: sepertiga untuk yang berqurban, sepertiga untuk kerabat dan tetangga, dan sepertiga untuk yang membutuhkan. Perhatikan: dalam syariat itu sudah tersimpan satu kesadaran bahwa rezeki tidak boleh berhenti di satu titik. Ia harus mengalir. Dan jika tetangga kita yang paling membutuhkan hari ini berada di Gaza, di Yaman, di kamp Rohingya — maka qurban kita seharusnya mengalir ke sana.</p>
+
+    <div class="kotak-wahyu" data-label="QS. Al-Hajj : 36">
+      <div class="arab-wahyu">فَكُلُوا مِنْهَا وَأَطْعِمُوا الْقَانِعَ وَالْمُعْتَرَّ ۚ كَذَٰلِكَ سَخَّرْنَاهَا لَكُمْ لَعَلَّكُمْ تَشْكُرُونَ</div>
+      <p class="terjemah-wahyu">"Maka makanlah sebagiannya dan berilah makan orang yang merasa cukup dengan apa yang ada (tidak meminta-minta) dan orang yang meminta. Demikianlah Kami telah menundukkan hewan-hewan itu untuk kalian, agar kalian bersyukur."</p>
+      <p class="sumber-wahyu">QS. Al-Hajj (22) : 36</p>
+    </div>
+
+    <p>Allah menyebut dua kategori penerima qurban: <span class="aksen-emas">al-qaani'</span> — orang yang tidak meminta-minta meskipun lapar, yang menjaga martabat dengan diam — dan <span class="aksen-emas">al-mu'tarr</span> — orang yang terpaksa meminta karena sudah tidak mampu lagi berdiam. Saudara-saudara kita di Gaza yang menahan lapar sambil mempertahankan harga diri mereka adalah al-qaani'. Dan ada pula yang sudah di titik al-mu'tarr, yang antrean panjang untuk semangkuk sup yang sering sudah habis sebelum giliran mereka tiba itu adalah kesaksian yang tidak bisa dipalsukan.</p>
+
+    <p>Keduanya disebutkan Allah dalam satu ayat tentang qurban. Bukan kebetulan. Allah sedang menunjukkan bahwa qurban kita adalah untuk mereka — tidak peduli mereka diam atau bersuara, tidak peduli mereka malu atau nekat meminta. Tugas kita adalah mencari mereka, bukan menunggu mereka datang ke pintu rumah kita.</p>
+
+    <div class="kutipan">
+      <p>Shalahuddin Al-Ayyubi — sebelum ia membebaskan Baitul Maqdis — terlebih dahulu memastikan bahwa tidak ada satu pun rakyat di wilayahnya yang kelaparan. Ia membangun sistem distribusi pangan yang sistematis. Ia menjaga kehormatan rakyatnya sebelum ia pergi berperang. Karena ia tahu: tentara yang berperang di belakang pemimpin yang tidak peduli pada perut rakyatnya adalah tentara yang hatinya sudah separuh pergi.</p>
+      <cite>— Disarikan dari kajian sejarah pembebasan Baitul Maqdis</cite>
+    </div>
+  </section>
+
+
+  <!-- BAB 4 — QURBAN DAN PERSATUAN -->
+  <div class="pemisah reveal"><span>✦ ✦ ✦</span></div>
+
+  <section class="bab reveal">
+    <span class="label-bab">Pelajaran Keempat</span>
+    <h2>Setiap Suap Daging yang Mereka Makan<br><em>adalah Satu Bata Persatuan Ummat</em></h2>
+
+    <p class="drop-cap">Para peneliti geopolitik Baitul Maqdis mengajarkan satu pelajaran yang paling penting dan paling sering diabaikan: <span class="aksen-merah">perpecahan adalah senjata musuh yang paling murah dan paling efektif.</span> Selama ummat Islam terpecah — antarnegara, antargolongan, antara yang kenyang dan yang lapar, antara yang peduli dan yang acuh — maka Baitul Maqdis akan terus dalam kondisinya yang sekarang. Karena pembebasan Baitul Maqdis — sebagaimana dibuktikan oleh 'Umar dan Shalahuddin — hanya bisa terjadi di atas fondasi persatuan yang nyata, bukan persatuan pidato.</p>
+
+    <p>Dan persatuan nyata itu tidak dibangun oleh konferensi-konferensi besar dengan deklarasi bersama yang kemudian terlipat di laci. Ia dibangun oleh tindakan-tindakan kecil yang konsisten — salah satunya adalah: seorang Muslim di Nusantara ini mengirimkan qurbannya kepada saudara Muslimnya di Gaza, sehingga di satu hari yang sama, di satu perayaan yang sama, keduanya bisa merasakan bahwa mereka adalah bagian dari satu keluarga yang tidak dibatasi oleh peta dan bendera.</p>
+
+    <p>Ketika seorang anak di kamp Rohingya memakan daging qurban yang dikirimkan dari Indonesia — dan ia tahu bahwa ada seorang Muslim di Nusantara yang memikirkannya cukup untuk menyisihkan uangnya demi ini — sesuatu terjadi di dalam dadanya yang tidak bisa diukur oleh statistik kemanusiaan mana pun. Ia merasa: <span class="aksen-emas">aku tidak sendirian. Ada saudara yang ingat aku. Ada ummat yang aku bagian darinya.</span></p>
+
+    <p>Perasaan itulah yang memelihara iman di dalam kondisi yang seharusnya sudah mengikis segalanya. Perasaan itulah yang membuat orang-orang di Gaza masih bisa mengucapkan Alhamdulillah di antara reruntuhan. Perasaan itulah — bahwa ummat ini satu, bahwa Allah tidak meninggalkan mereka — yang menjadi bahan bakar perlawanan yang telah membuat dunia terheran-heran: bagaimana bisa sekelompok orang yang diblokade, dikelaparan, dan dibombardir, masih bisa bertahan bahkan melawan?</p>
+
+    <div class="kotak-wahyu" data-label="QS. Al-Anfal : 60">
+      <div class="arab-wahyu">وَأَعِدُّوا لَهُم مَّا اسْتَطَعْتُم مِّن قُوَّةٍ … وَمَا تُنفِقُوا مِن شَيْءٍ فِي سَبِيلِ اللَّهِ يُوَفَّ إِلَيْكُمْ وَأَنتُمْ لَا تُظْلَمُونَ</div>
+      <p class="terjemah-wahyu">"Dan persiapkanlah dengan segala kemampuan untuk menghadapi mereka dengan kekuatan yang kamu miliki… Apa saja yang kamu infakkan di jalan Allah niscaya akan dibalas dengan cukup kepadamu dan kamu tidak akan dizhalimi (dirugikan)."</p>
+      <p class="sumber-wahyu">QS. Al-Anfal (8) : 60</p>
+    </div>
+
+    <p>Ayat ini — yang dikutip para ulama sebagai landasan <em>i'dad</em> (persiapan) menuju pembebasan Baitul Maqdis — berbicara tentang kekuatan dalam segala bentuknya. Dan di antara kekuatan yang sering dilupakan adalah: <span class="tebal-merah">kekuatan rasa persaudaraan yang terjaga oleh tindakan nyata.</span> Ummat yang saling memberi adalah ummat yang ikatannya tidak mudah diputus. Ummat yang ikatannya kuat adalah ummat yang barisannya tidak mudah dicerai-beraikan. Dan barisan yang tidak mudah dicerai-beraikan adalah syarat pertama dari kemenangan dalam bentuk apa pun.</p>
+  </section>
+
+
+  <!-- BAB 5 — HIKMAH QURBAN JAUH -->
+  <div class="pemisah reveal"><span>✦ ✦ ✦</span></div>
+
+  <section class="bab reveal">
+    <span class="label-bab">Pelajaran Kelima</span>
+    <h2>Lima Hikmah Qurban yang Dikirimkan<br><em>ke Negeri-Negeri yang Terluka</em></h2>
+
+    <ul class="daftar-hikmah">
+      <li data-sym="I">
+        <strong>Menyempurnakan Ritual Ibrahim dengan Jiwa Ibrahim</strong>
+        Ibrahim tidak berqurban untuk dirinya sendiri. Ia berqurban sebagai pengakuan bahwa tidak ada yang benar-benar miliknya — semuanya adalah titipan Allah. Mengirimkan qurban ke negeri-negeri yang membutuhkan adalah cara kita mewarisi bukan sekadar ritual Ibrahim, melainkan jiwanya: melepaskan apa yang kita miliki demi sesuatu yang lebih besar dari kenyamanan kita sendiri.
+      </li>
+      <li data-sym="II">
+        <strong>Membangun Jembatan Rasa antara yang Kenyang dan yang Lapar</strong>
+        Selama ada jurang tak terseberangi antara Muslim yang berlimpah dan Muslim yang kelaparan, persatuan ummat akan selalu menjadi slogan, bukan kenyataan. Setiap qurban yang dikirimkan adalah satu papan jembatan yang diletakkan. Satu demi satu, bertahun-tahun, dan jembatan itu akan cukup kuat untuk dilalui oleh sebuah ummat yang berjalan bersama menuju satu tujuan.
+      </li>
+      <li data-sym="III">
+        <strong>Menjadi Mujahid Tanpa Meninggalkan Rumah</strong>
+        Rasulullah ﷺ bersabda: <em>"Siapa yang menyiapkan keperluan seorang mujahid, maka ia telah berperang. Dan siapa yang mengurus keluarganya dengan baik, ia pun telah berperang."</em> (HR. Muslim) Qurban yang kita kirimkan kepada keluarga-keluarga Palestina yang anggota laki-lakinya sedang berjaga di garis depan adalah kontribusi langsung. Kita tidak perlu paspor ke Gaza untuk berperang di Gaza. Dan yang berperang dengan cara ini — dengan harta, dengan doa, dengan kepedulian yang nyata — barisannya sudah tersusun bersama barisan para mujahid itu, meski ribuan kilometer memisahkan mereka.
+      </li>
+      <li data-sym="IV">
+        <strong>Merawat Harapan di Dada-dada yang Hampir Putus Asa</strong>
+        Ada kekuatan yang tidak bisa ditimbang dan tidak bisa diukur: harapan. Dan harapan itu bisa dirawat oleh hal-hal yang tampak kecil — termasuk sepotong daging yang tiba di tangan seorang anak yang sudah berminggu-minggu tidak makan dengan layak, bersama pesan bahwa ada saudara di belahan bumi lain yang tidak melupakannya. Itu bukan sekadar kalori. Itu konfirmasi bahwa Allah tidak membiarkan mereka sendirian. Dan itu adalah bahan bakar untuk bertahan satu hari lagi, satu pekan lagi, hingga pertolongan Allah yang lebih besar datang.
+      </li>
+      <li data-sym="V">
+        <strong>Memperpanjang Semangat Haji ke dalam Kehidupan Nyata</strong>
+        Idul Adha terjadi di bulan yang sama ketika jutaan Muslim dari seluruh penjuru bumi berkumpul dalam satu pakaian ihram, satu kiblat, satu seruan: <em>Labbaik Allahumma Labbaik.</em> Itu adalah demonstrasi persatuan terbesar yang ada di bumi — tidak ada bendera negara, tidak ada batas ras, tidak ada perbedaan pangkat yang tampak di antara hamparan putih itu. Qurban yang kita kirimkan lintas batas adalah kelanjutan semangat haji yang seharusnya tidak selesai di Arafah, melainkan dibawa pulang dan diwujudkan dalam bentuk kepedulian yang nyata kepada saudara seiman di mana pun mereka berada.
+      </li>
+    </ul>
+  </section>
+
+
+  <!-- BAB 6 — DARI QURBAN KE BAITUL MAQDIS -->
+  <div class="pemisah reveal"><span>✦ ✦ ✦</span></div>
+
+  <section class="bab reveal">
+    <span class="label-bab">Pelajaran Keenam — Inti Narasi</span>
+    <h2>Garis Lurus dari Pisau Qurban<br><em>ke Pintu Masjidil Aqsa</em></h2>
+
+    <p class="drop-cap">Ada sebuah garis yang tidak banyak orang menggambarnya: garis yang menghubungkan qurban yang kita kirimkan hari ini dengan pintu Masjidil Aqsa yang suatu hari akan kembali terbuka untuk seluruh ummat. Garis itu tidak pendek dan tidak lurus — ia berliku melalui generasi, melalui ilmu, melalui amal, melalui persatuan yang dibangun butir demi butir. Tapi ia ada. Dan setiap qurban yang kita kirimkan adalah satu titik di atas garis itu.</p>
+
+    <p>Para ulama dan cendekiawan yang mendedikasikan hidupnya untuk studi pembebasan Baitul Maqdis sampai pada satu kesimpulan yang sederhana dan menggetarkan: <span class="aksen-emas">"Langkah pertama dan paling penting dalam membangkitkan ummat Islam adalah dengan kembalinya ummat kepada syariat Allah dan petunjuk Nabi ﷺ, dimulai dari tingkat individu kemudian masyarakat. Semua Muslim dapat berkontribusi dalam melaksanakan peran ini, dengan cara <strong>memperbaiki diri dan keluarganya</strong>."</span></p>
+
+    <p>Memperbaiki diri dan keluarga. Bukan memimpin negara. Bukan mengomando pasukan. Bukan duduk di meja perundingan internasional. Dimulai dari diri, kemudian keluarga, kemudian melebar ke lingkungan, sebagaimana Al-Ghazali memulai — dan 78 tahun kemudian Baitul Maqdis dibebaskan oleh murid-murid dari murid-murid dari murid-muridnya.</p>
+
+    <p>Dan sejarah mengajarkan satu pola yang berulang pada para pemimpin yang berhasil membebaskan Baitul Maqdis: mereka <span class="aksen-merah">mendahulukan kesejahteraan sebelum kemenangan.</span> 'Umar bin Khattab radhiyallahu 'anhu, sebelum ia menginjakkan kaki memasuki Baitul Maqdis, terlebih dahulu memastikan keamanan seluruh penduduknya — Muslim, Kristen, Yahudi — tanpa satu pun yang merasa terancam. Ia datang bukan sebagai penakluk yang haus rampasan, melainkan sebagai pemimpin yang memanggul amanat kesejahteraan di atas pundaknya. Dan perdamaian yang lahir dari sana bertahan empat ratus enam puluh dua tahun. Qurban yang kita kirimkan kepada saudara yang kelaparan adalah bagian dari warisan 'Umar itu: bahwa kemenangan yang sejati hanya bisa berdiri di atas fondasi keadilan dan kepedulian yang nyata.</p>
+
+    <p>Qurban yang kita kirimkan adalah bagian dari perbaikan itu. Ia melatih hati kita untuk tidak kikir. Ia melatih jiwa kita untuk melampaui batas-batas geografis yang manusia buat. Ia melatih tangan kita untuk memberi, dan tangan yang terlatih memberi adalah tangan yang tidak mudah digunakan untuk merampas, menindas, atau mengkhianati saudara sendiri.</p>
+
+    <div class="kotak-realita" data-negeri="Geopolitik Baitul Maqdis — Prof. El-Awaisi">
+      <p>Prof. Abd al-Fattah El-Awaisi, cendekiawan yang lahir dan bermain di halaman Masjidil Aqsa sebelum kemudian diusir dan mendirikan pusat riset Baitul Maqdis dari satu kamar di London, menegaskan: <em>"Baitul Maqdis seperti hati, harus menjadi pusat persatuan/aliansi apa pun yang terjadi antara Mesir dan Negeri Syam. Langkah strategis mendasar untuk menjajah Baitul Maqdis adalah melalui perpecahan antarnegara-negara di lingkarannya."</em> Artinya, jika strategi musuh adalah memecah belah, maka strategi kita adalah sebaliknya: menyatukan. Dan penyatuan itu dimulai bukan dari meja negosiasi, melainkan dari hati yang sudah lebih dulu menyatu — salah satunya melalui rasa saling peduli yang diwujudkan dalam bentuk qurban yang dikirimkan lintas benua.</p>
+    </div>
+
+    <p>Ketika seorang Muslim di Nusantara ini berqurban dan mengirimkannya ke Gaza — ia sedang mengerjakan sesuatu yang lebih dari sekadar amal sosial. Ia sedang <span class="tebal-merah">menolak proyek perpecahan yang sudah berlangsung selama seabad</span> — proyek yang memisahkan Muslim Indonesia dari Muslim Palestina dengan batas-batas negara yang dibuat-buat oleh kekuatan kolonial yang kepentingannya adalah menjaga ummat ini tetap terpecah dan tidak pernah betul-betul merasa satu.</p>
+
+    <p>Setiap qurban yang melintasi batas negara itu adalah satu protes damai. Satu pernyataan: batas ini tidak bisa memisahkan apa yang Allah satukan dalam aqidah. Satu deklarasi bahwa kami — dari Sabang sampai Merauke, dari Nusantara yang hijau ini — adalah bagian dari tubuh yang sama dengan yang sedang berjaga di reruntuhan Gaza.</p>
+  </section>
+
+
+  <!-- BAB 7 — SERUAN KONKRET -->
+  <div class="pemisah reveal"><span>✦ ✦ ✦</span></div>
+
+  <section class="bab reveal">
+    <span class="label-bab">Penutup — Seruan yang Tidak Bisa Ditunda</span>
+    <h2>Pisaumu, Doamu, Qurbanmu:<br><em>Tiga Hal yang Bisa Kamu Lakukan Sekarang</em></h2>
+
+    <p class="drop-cap">Nuruddin Zanki membuat mimbar dua belas tahun sebelum Masjidil Aqsa dibebaskan. Imam Al-Ghazali mendidik generasi tujuh puluh delapan tahun sebelum kemenangan tiba. Dan Rasulullah ﷺ sendiri menanamkan kecintaan terhadap Baitul Maqdis ke dalam hati para sahabat jauh sebelum ada seorang pun dari mereka yang pernah menginjakkan kaki di sana. Pola ini mengajarkan satu hal yang tidak bisa dinegosiasikan: <span class="aksen-merah">kemenangan dipersiapkan jauh sebelum ia datang. Dan persiapan itu dikerjakan oleh orang-orang biasa, dalam tindakan-tindakan yang tampak kecil tapi dilakukan dengan niat yang besar.</span></p>
+
+    <p>Qurban yang kamu kirimkan hari ini adalah salah satu tindakan itu. Kecil dalam skala. Besar dalam niat. Dan Allah tidak pernah menyia-nyiakan sesuatu yang dilakukan dengan niat yang benar.</p>
+
+    <ul class="daftar-hikmah">
+      <li data-sym="①">
+        <strong>Berqurbanlah — dan niatkan yang jauh</strong>
+        Ketika tanganmu mengangkat pisau atau ketika kamu mentransfer uang qurban, niatkan bukan hanya untuk memenuhi sunnah. Niatkan bahwa qurban ini adalah bagian dari kontribusimu dalam perjalanan panjang ummat menuju pembebasan Baitul Maqdis. Karena niat yang besar memberi ruh pada tindakan yang biasa.
+      </li>
+      <li data-sym="②">
+        <strong>Kirimkan qurban ke negeri-negeri yang membutuhkan — melalui lembaga yang amanah</strong>
+        Ada banyak lembaga yang sudah teruji dan amanah dalam menyalurkan qurban ke Palestina, Yaman, Suriah, Rohingya, Sudan. Pilihlah yang transparan, yang melaporkan penyalurannya, yang tidak menjadikan penderitaan orang lain sebagai komoditas penggalangan dana semata. Lalu kirimkan — dan jangan biarkan batas negara menjadi alasan untuk tidak peduli.
+      </li>
+      <li data-sym="③">
+        <strong>Doakan mereka dalam sujudmu yang paling dalam</strong>
+        Rasulullah ﷺ berkata bahwa doa orang yang berqurban dikabulkan. Gunakan momentum paling mustajab itu — saat pisau terangkat, saat daging dibagikan, saat malam takbiran bergema — untuk mendoakan saudara-saudaramu di enam titik luka itu dengan doa yang bukan sekadar basa-basi, melainkan yang mengalir dari kesadaran bahwa nasib mereka dan nasib kita adalah satu paket dalam rencana Allah yang sama.
+      </li>
+    </ul>
+
+    <div class="kutipan">
+      <p>Pekerjaan utama kita sampai kemenangan itu Allah berikan ialah: beribadah, berilmu, beramal, bersaudara, berjihad — sampai Allah berikan kemenangan dan perdamaian dunia tahap demi tahap. Hidup dalam kemuliaan Al-Islam, atau syahadah di jalan Allah.</p>
+      <cite>— Dzikrullah W. Pramudya, aktivis dan pengkaji Baitul Maqdis</cite>
+    </div>
+
+    <p>Dan qurban yang kamu kirimkan — dengan niat yang sungguh-sungguh, melalui tangan yang bersih, disertai doa yang mengalir dari hati yang mengerti — adalah beribadah, beramal, dan bersaudara sekaligus. Tiga dalam satu tindakan. Yang dilakukan sebelum darahnya menyentuh tanah pun sudah diterima di sisi Allah.</p>
+
+    <p style="font-style:italic; color:var(--coklat-mid); text-align:center; margin-top:3rem; font-size:1.08rem; line-height:1.85;">
+      <em>Karena setiap tetes darah qurban yang jatuh di bumi Palestina, Suriah, Yaman,<br>
+      di kamp Rohingya, di tanah Uyghur, di bumi Sudan yang berduka —<br>
+      adalah satu tetes yang mendahului fajar kemenangan<br>
+      yang Allah sedang persiapkan, diam-diam, di balik tirai yang belum kita angkat.</em>
+    </p>
+  </section>
+
+</div><!-- end .konten -->
+
+
+<!-- ════ PENUTUP ════ -->
+<footer class="penutup">
+  <h2>Ya Allah, Terimalah Qurban Kami<br>dan Jadikanlah Ia Bagian dari Jalan<br>Menuju Pembebasan Baitul Maqdis</h2>
+
+  <div class="arab-tengah" style="font-size:clamp(1.3rem,3.5vw,2.3rem); margin-bottom:1.2rem;">
+    رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ
+  </div>
+  <p class="terjemah">"Ya Tuhan kami, terimalah (amal) dari kami. Sesungguhnya Engkau Maha Mendengar lagi Maha Mengetahui."</p>
+  <p class="sumber-ayat">QS. Al-Baqarah : 127 — Doa Ibrahim dan Ismail</p>
+
+  <p class="catatan-penutup">
+    Narasi ini disusun berdasarkan kajian sejarah pembebasan Baitul Maqdis,<br>
+    penelitian Prof. Abd al-Fattah El-Awaisi tentang geopolitik Islamicjerusalem,<br>
+    serta data kemanusiaan FAO-WFP, IRC, dan laporan terkini tentang kondisi<br>
+    saudara-saudara kita di Palestina, Suriah, Yaman, Uyghur, Rohingya, dan Sudan.<br><br>
+    Semoga setiap qurban yang dikirimkan dengan niat yang benar<br>
+    menjadi satu bata dari bangunan persatuan ummat<br>
+    yang suatu hari cukup kokoh untuk mengembalikan<br>
+    Baitul Maqdis ke pangkuan ummat yang merindukannya.
+  </p>
+</footer>
+
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('terlihat'); });
+  }, { threshold: 0.07 });
+  els.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
